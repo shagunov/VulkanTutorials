@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.21)
+
+project(VulkanTutorials VERSION 1.0
+	DESCRIPTION "Vulkan Tutorials"
+	LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Vulkan REQUIRED)
+include_directories(SYSTEM ${Vulkan_INCLUDE_DIRS})
+set(SDL2Libraries ${Vulkan_INCLUDE_DIRS}/../Lib/SDL2.lib ${Vulkan_INCLUDE_DIRS}/../Lib/SDL2main.lib)
+
+add_subdirectory(HelloTriangle)
